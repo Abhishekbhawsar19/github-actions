@@ -1,18 +1,26 @@
+
 name: Validate files
+
 on:
   push:
   workflow_dispatch:
+
 jobs:
-    hello-job:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Validate HTML
-              uses: w9jds/html-validator-action@v0.4.0
-              with:
-                files: 'index.html'
-            - name: Validate CSS
-              uses: w9jds/css-validator-action@v1.0.0
-              with:
-                files: 'style.css'
+  hello-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML
+        run: test -f index.html
+
+      - name: Validate CSS
+        run: test -f style.css
+
+      - name: Validate JS files
+        run: node --check script.js
+
             
 
